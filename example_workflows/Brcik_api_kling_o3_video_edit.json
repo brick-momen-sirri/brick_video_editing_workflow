@@ -1,0 +1,518 @@
+{
+  "id": "e6c83632-4154-43a4-9962-8a7fb318a3f9",
+  "revision": 0,
+  "last_node_id": 38,
+  "last_link_id": 32,
+  "nodes": [
+    {
+      "id": 26,
+      "type": "BatchImagesNode",
+      "pos": [
+        1970,
+        10520
+      ],
+      "size": [
+        166.388671875,
+        86
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 4,
+      "inputs": [
+        {
+          "label": "image0",
+          "name": "images.image0",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "label": "image1",
+          "name": "images.image1",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "image2",
+          "name": "images.image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "BatchImagesNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 17,
+      "type": "LoadImage",
+      "pos": [
+        1200,
+        10650
+      ],
+      "size": [
+        600,
+        460
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            23,
+            26
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "giant_trees_sky_pyramid.png",
+        "image"
+      ]
+    },
+    {
+      "id": 25,
+      "type": "LoadVideo",
+      "pos": [
+        1190,
+        10080
+      ],
+      "size": [
+        610,
+        490
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "LoadVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "kling_o3_video_input.mp4",
+        "image"
+      ]
+    },
+    {
+      "id": 35,
+      "type": "GetVideoComponents",
+      "pos": [
+        2322.1959852503896,
+        10138.06021018996
+      ],
+      "size": [
+        193.530859375,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            30
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.1",
+        "Node name for S&R": "GetVideoComponents",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 23,
+      "type": "KlingOmniProEditVideoNode",
+      "pos": [
+        1842,
+        10080
+      ],
+      "size": [
+        400,
+        228
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 24
+        },
+        {
+          "name": "reference_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            31,
+            32
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "KlingOmniProEditVideoNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "kling-v3-omni",
+        "",
+        true,
+        "1080p",
+        0,
+        "randomize"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 31,
+      "type": "Note",
+      "pos": [
+        1900,
+        10710
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Select the Batch Images node, then press Ctrl+B to enable it. Then link the IMAGE output to the reference_images input to enable multiple reference images input.\n\nYou can use up to 4 images."
+      ],
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 38,
+      "type": "MarkdownNote",
+      "pos": [
+        788.2185290227142,
+        10065.419610448167
+      ],
+      "size": [
+        349.91735537190084,
+        275.371900826447
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Instructions",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "### How to Use the Kling o3 Video Edit Workflow\n\n1. **Upload your video**\n   - Add the video you want to edit in the video input.\n\n2. **Add a reference image**\n   - Use a mood/style reference image if you want Kling to match a specific look, lighting, or atmosphere.\n\n3. **Write your edit prompt**\n   - Describe only what you want to change.\n   - Keep the original camera movement, composition, and main subject unless you want them changed.\n\n4. **Check the prompt carefully**\n   - Make sure the prompt is clear before generating.\n   - Avoid asking for too many changes at once."
+      ],
+      "color": "#14a4ff",
+      "bgcolor": "#0090ff"
+    },
+    {
+      "id": 36,
+      "type": "SaveArchVizVideo",
+      "pos": [
+        2723.2697984454308,
+        10079.493800367365
+      ],
+      "size": [
+        340,
+        252
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "project_root",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "saved_video_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "brick-momen-sirri/comfyui_brick_tools",
+        "ver": "7ef25ffed73a4ed7c718895ceac0e30080d79fa5",
+        "Node name for S&R": "SaveArchVizVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0000_base",
+        "kling_o3",
+        0,
+        "auto",
+        "auto",
+        ""
+      ],
+      "color": "#364152",
+      "bgcolor": "#1c222b",
+      "boxcolor": "#0f141a"
+    },
+    {
+      "id": 37,
+      "type": "SaveArchVizSequence",
+      "pos": [
+        2322.1959852503896,
+        10188.06021018996
+      ],
+      "size": [
+        340,
+        470
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "project_root",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "sequence_version_folder",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "brick-momen-sirri/comfyui_brick_tools",
+        "ver": "7ef25ffed73a4ed7c718895ceac0e30080d79fa5",
+        "Node name for S&R": "SaveArchVizSequence",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "0000_base",
+        "kling_o3",
+        "",
+        "",
+        ""
+      ],
+      "color": "#364152",
+      "bgcolor": "#1c222b",
+      "boxcolor": "#0f141a"
+    }
+  ],
+  "links": [
+    [
+      23,
+      17,
+      0,
+      23,
+      1,
+      "IMAGE"
+    ],
+    [
+      24,
+      25,
+      0,
+      23,
+      0,
+      "VIDEO"
+    ],
+    [
+      26,
+      17,
+      0,
+      26,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      35,
+      0,
+      37,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      23,
+      0,
+      36,
+      0,
+      "VIDEO"
+    ],
+    [
+      32,
+      23,
+      0,
+      35,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Multiple reference input",
+      "bounding": [
+        1900,
+        10440,
+        300,
+        190
+      ],
+      "color": "#444",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7513148009015778,
+      "offset": [
+        -735.8037839714727,
+        -9809.905146538249
+      ]
+    },
+    "frontendVersion": "1.43.18",
+    "workflowRendererVersion": "LG",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ue_links": []
+  },
+  "version": 0.4
+}
